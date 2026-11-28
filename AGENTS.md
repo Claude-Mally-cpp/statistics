@@ -22,6 +22,13 @@ Tasks may come from:
 - direct user requests
 - local notes or scratch files created for the current task
 
+## Issue Before Pull Request
+
+- Before opening a pull request, find and reuse the GitHub issue for the scoped task. If none exists, create a short issue describing the problem, intended outcome, and relevant verification.
+- Record the issue number when starting the pass when practical; do not create duplicate issues for the same task.
+- Link the issue in the PR description. Use `Closes #<number>` only when the PR fully resolves it; otherwise use `Refs #<number>`.
+- Follow this workflow for code, CI, and documentation changes unless the user explicitly asks to skip the issue.
+
 ## Verification Policy
 
 Default policy:
