@@ -17,7 +17,7 @@ This repo is a good starting point if you want:
 - a reusable library target
 - optional CLI support
 - unit tests with GoogleTest
-- CI for Clang, GCC, and MSVC
+- CI for Clang, GCC, MSVC, and Apple Clang
 - optional formatting, tidy, coverage, and Doxygen workflows
 
 This repo is a weaker fit if you want:
@@ -32,7 +32,7 @@ This repo is a weaker fit if you want:
 Template-worthy pieces already here:
 
 - a modern CMake project layout
-- CMake presets for Windows, Linux, GCC, Clang, sanitizers, and coverage
+- CMake presets for Windows, Linux, and macOS, plus sanitizers and coverage
 - a header-only library target
 - CLI11-based command-line executable
 - GoogleTest-based unit tests
@@ -40,6 +40,10 @@ Template-worthy pieces already here:
 - formatting, tidy, coverage, Docker, and Windows helper scripts
 - Doxygen documentation support
 - a lightweight release-process document and version-bump helper
+
+Use the [build and test guide](build-and-test.md) to verify the starting
+checkout before renaming targets or replacing the sample tests. It covers
+terminal and VS Code workflows, including macOS over Remote SSH.
 
 ## Smallest Successful Path
 
