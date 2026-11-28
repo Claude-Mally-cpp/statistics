@@ -181,6 +181,32 @@
       "inherits": [ "linux-clang-base", "debug-base", "clang-coverage-base" ]
     },
     {
+      "name": "macos-appleclang-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "/usr/bin/clang",
+        "CMAKE_CXX_COMPILER": "/usr/bin/clang++"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "macos-appleclang-debug",
+      "displayName": "macOS Debug (Apple Clang)",
+      "inherits": [ "macos-appleclang-base", "debug-base" ]
+    },
+    {
+      "name": "macos-appleclang-release",
+      "displayName": "macOS Release (Apple Clang)",
+      "inherits": [ "macos-appleclang-base", "release-base" ]
+    },
+    {
       "name": "local-msvc-debug",
       "displayName": "Local MSVC Debug (build/Debug)",
       "generator": "Ninja",
@@ -213,6 +239,8 @@
       { "name": "linux-gcc-release",   "configurePreset": "linux-gcc-release" },
       { "name": "linux-clang-asan",    "configurePreset": "linux-clang-asan" },
       { "name": "linux-clang-coverage","configurePreset": "linux-clang-coverage" },
+      { "name": "macos-appleclang-debug", "configurePreset": "macos-appleclang-debug" },
+      { "name": "macos-appleclang-release", "configurePreset": "macos-appleclang-release" },
       { "name": "local-msvc-debug",    "configurePreset": "local-msvc-debug" }
   ],
   "testPresets": [
@@ -254,6 +282,16 @@
     {
       "name": "linux-gcc-release",
       "configurePreset": "linux-gcc-release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "macos-appleclang-debug",
+      "configurePreset": "macos-appleclang-debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "macos-appleclang-release",
+      "configurePreset": "macos-appleclang-release",
       "output": { "outputOnFailure": true }
     },
     {
