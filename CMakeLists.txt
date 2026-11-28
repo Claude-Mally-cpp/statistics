@@ -168,6 +168,13 @@ target_link_libraries(statistics-cli
 )
 target_include_directories(statistics-cli SYSTEM PRIVATE ${FMT_INCLUDE_DIRS})
 
+# Apple Clang can search /usr/local/include before explicit system includes.
+# List it after the dependency includes to keep fmt headers and libraries paired.
+if (CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" AND IS_DIRECTORY "/usr/local/include")
+  target_compile_options(statistics_test PRIVATE -isystem/usr/local/include)
+  target_compile_options(statistics-cli PRIVATE -isystem/usr/local/include)
+endif()
+
 # Install the CLI executable
 install(
   TARGETS statistics statistics-cli
