@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   build-test:
+    name: clang (${{ matrix.config }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
