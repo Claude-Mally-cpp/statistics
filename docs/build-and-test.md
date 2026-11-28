@@ -14,6 +14,7 @@ installation and tool selection.
 | --- | --- | --- |
 | Linux / WSL, Clang | `linux-clang-debug` | `linux-clang-release` |
 | Linux / WSL, GCC | `linux-gcc-debug` | `linux-gcc-release` |
+| macOS, Apple Clang | `macos-appleclang-debug` | `macos-appleclang-release` |
 | Windows, MSVC x64 | `msvc-x64-debug` | `msvc-x64-release` |
 | Windows, Clang x64 | `windows-clang-x64-debug` | `windows-clang-x64-release` |
 
@@ -91,6 +92,16 @@ Native Windows in an initialized x64 developer shell:
 cmake --preset msvc-x64-debug
 cmake --build --preset msvc-x64-debug
 ctest --preset msvc-x64-debug --output-on-failure
+```
+
+Native macOS with Apple Clang. Install Xcode or the Xcode Command Line Tools
+and make CMake 3.25 or newer and Ninja available on PATH. The presets use
+`/usr/bin/clang` and `/usr/bin/clang++`.
+
+```zsh
+cmake --preset macos-appleclang-debug
+cmake --build --preset macos-appleclang-debug
+ctest --preset macos-appleclang-debug --output-on-failure
 ```
 
 Use the corresponding names from the table for Release, GCC, or Windows Clang.
