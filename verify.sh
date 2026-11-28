@@ -23,6 +23,8 @@ run_cppcheck_local() {
     build_dir="out/build/linux-gcc-debug"
   elif [ -d "out/build/linux-clang-debug/_deps" ]; then
     build_dir="out/build/linux-clang-debug"
+  elif [ -d "out/build/macos-appleclang-debug/_deps" ]; then
+    build_dir="out/build/macos-appleclang-debug"
   fi
 
   if [ -z "$build_dir" ]; then
@@ -49,6 +51,15 @@ run_quick() {
   run_step "format check" bash ./format-check.sh
 }
 
+run_macos_build_and_test() {
+  local preset
+  for preset in macos-appleclang-debug macos-appleclang-release; do
+    run_step "configure $preset" cmake --preset "$preset"
+    run_step "build $preset" cmake --build --preset "$preset"
+    run_step "test $preset" ctest --preset "$preset"
+  done
+}
+
 run_full() {
   run_quick
 
@@ -60,6 +71,8 @@ run_full() {
 
   if [[ "${OS:-}" == "Windows_NT" ]]; then
     run_step "windows build and test" pwsh -File ./windowsBuildAndTest.ps1
+  elif [[ "$(uname -s)" == "Darwin" ]]; then
+    run_macos_build_and_test
   else
     echo "Skipping windowsBuildAndTest.ps1 on non-Windows host."
   fi

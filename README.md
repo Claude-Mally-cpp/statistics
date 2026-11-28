@@ -16,7 +16,7 @@ This repository is for people who want a compact C++23 project that computes com
 
 ## Example
 
-After building the CLI with [Quick Start](#quick-start), run the `summary`
+After building the CLI with <a href="#quick-start">Quick Start</a>, run the `summary`
 subcommand to compute the count, minimum, quartiles, median, maximum, and mean:
 
 ```bash

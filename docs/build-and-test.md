@@ -127,6 +127,12 @@ cmake --build --preset macos-appleclang-debug
 ctest --preset macos-appleclang-debug --output-on-failure
 ```
 
+On macOS, `./verify.sh full` runs both native Apple Clang presets after the
+format check and any available Doxygen verification. Docker is optional and
+adds Linux checks. Local cppcheck can use the macOS Debug build tree.
+For formatting parity with CI, set `CLANG_FORMAT` to a clang-format 23.1.5
+executable. See [LLVM and platform setup](llvm-setup.md).
+
 Use the corresponding names from the table for Release, GCC, or Windows Clang.
 Configuration must complete successfully before building, and the test executable
 must be built before running CTest. A successful test run reports zero failures.
