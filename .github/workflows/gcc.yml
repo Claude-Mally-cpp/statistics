@@ -7,6 +7,7 @@ on:
 
 jobs:
   build-test:
+    name: gcc (${{ matrix.config }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

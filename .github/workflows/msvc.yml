@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   build-test:
+    name: msvc (${{ matrix.config }})
     runs-on: windows-latest
     strategy:
       fail-fast: false
