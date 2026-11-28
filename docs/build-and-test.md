@@ -45,11 +45,26 @@ SDK environment. Running `code .` there gives a newly started VS Code process
 that environment. An already running VS Code process can retain its earlier
 environment. CMake Tools also supports Visual C++ environment discovery.
 
+### macOS over Remote SSH
+
+1. Install Microsoft's **Remote - SSH** extension on the computer running
+   VS Code. Run **Remote-SSH: Connect to Host…**, select the Mac, and open the
+   repository folder on the Mac. Confirm the status bar shows the SSH host.
+2. In **Extensions**, search for `@id:ms-vscode.cmake-tools` and choose
+   **Install in SSH: <host>** if offered. Install **C/C++** on the host too
+   if you want editing and debugging support. CMake and Ninja must be available
+   on the Mac. See the [VS Code Remote SSH guide](https://code.visualstudio.com/docs/remote/ssh).
+3. If the Command Palette has no CMake commands, check that CMake Tools is
+   enabled in the **SSH: <host>** section of Extensions and that the open
+   folder contains `CMakePresets.json`. Reload the window after enabling it
+   if the commands are still missing.
+
 ## Configure, build, and test in VS Code
 
 Open the Command Palette with **Ctrl+Shift+P** and follow this sequence. The
 example selections below use Linux Clang Debug. For Windows MSVC Debug, select
-`msvc-x64-debug` in all three preset commands.
+`msvc-x64-debug` in all three preset commands. On macOS, select
+`macos-appleclang-debug` in all three.
 
 | Command | Selection or result |
 | --- | --- |
@@ -69,6 +84,14 @@ After a successful build, open the **Testing** view (the beaker icon). The
 repository uses `gtest_discover_tests` to expose its GoogleTests through CTest.
 Run the whole suite or use the run button beside a test. Read failures in Test
 Results. Use **CMake: Refresh Tests** if discovery needs refreshing.
+If the beaker is missing, run **View: Open View…** and select **Testing**.
+If the view is empty, check that the active test preset matches the build
+preset and that the build included `statistics_test`. Run **CMake: Run Tests**
+to check the full suite, or use the terminal commands below.
+
+In the remote terminal, `git status --short --branch` shows the checked-out
+branch. In Source Control, **1↑** indicates one outgoing commit relative to
+the configured upstream.
 
 After source edits, save, build, and run the relevant tests. After changing CMake
 configuration, configure again before building. This repository sets
