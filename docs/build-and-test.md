@@ -51,11 +51,11 @@ environment. CMake Tools also supports Visual C++ environment discovery.
    VS Code. Run **Remote-SSH: Connect to Host…**, select the Mac, and open the
    repository folder on the Mac. Confirm the status bar shows the SSH host.
 2. In **Extensions**, search for `@id:ms-vscode.cmake-tools` and choose
-   **Install in SSH: <host>** if offered. Install **C/C++** on the host too
+   `Install in SSH: <host>` if offered. Install **C/C++** on the host too
    if you want editing and debugging support. CMake and Ninja must be available
    on the Mac. See the [VS Code Remote SSH guide](https://code.visualstudio.com/docs/remote/ssh).
 3. If the Command Palette has no CMake commands, check that CMake Tools is
-   enabled in the **SSH: <host>** section of Extensions and that the open
+   enabled in the `SSH: <host>` section of Extensions and that the open
    folder contains `CMakePresets.json`. Reload the window after enabling it
    if the commands are still missing.
 
