@@ -1,0 +1,33 @@
+name: macos
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: macOS Apple Clang (${{ matrix.config }})
+    runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [debug, release]
+
+    env:
+      CMAKE_PRESET: macos-appleclang-${{ matrix.config }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake --preset "$CMAKE_PRESET"
+
+      - name: Build
+        run: cmake --build --preset "$CMAKE_PRESET"
+
+      - name: Test
+        run: ctest --preset "$CMAKE_PRESET"
