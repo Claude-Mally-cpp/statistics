@@ -59,6 +59,31 @@ environment. CMake Tools also supports Visual C++ environment discovery.
    folder contains `CMakePresets.json`. Reload the window after enabling it
    if the commands are still missing.
 
+### IntelliSense configuration
+
+The repository's `CMake` C/C++ configuration uses CMake Tools as its provider.
+It follows the selected CMake targets without forcing a Linux compiler path or
+IntelliSense mode on Windows or macOS.
+
+For `examples/import-std/example.cpp`, enable and build the optional module
+example first; see [its toolchain requirements and commands](llvm-setup.md#optional-c23-standard-library-module-example).
+
+For the optional `import std` example on Windows, select
+`C/C++: Select a Configuration...` → `MSVC x64 Debug (compile commands)`.
+This configuration reads `out/build/msvc-x64-debug/compile_commands.json`
+directly and is specific to the `msvc-x64-debug` build. Enable
+`STATISTICS_BUILD_STD_MODULE_EXAMPLE=ON` in that build, configure, and build the
+example first; see the [module example instructions](llvm-setup.md#optional-c23-standard-library-module-example).
+The database includes the generated module-map response file used by MSVC.
+In the verified VS 2022 setup, this resolved the missing `std` module diagnostic
+that remained with the CMake provider. No global error suppression is needed.
+
+Choose `CMake` again when using other platforms or build directories; the MSVC
+Debug database does not follow a switch to Release or another preset. If editor
+errors remain, run `C/C++: Log Diagnostics` with the source file active and
+compare its compiler, standard, and module arguments to the actual build.
+A successful compiler build alone does not establish IntelliSense correctness.
+
 ## Configure, build, and test in VS Code
 
 Open the Command Palette with **Ctrl+Shift+P** and follow this sequence. The
