@@ -152,11 +152,40 @@ cmake --build --preset macos-appleclang-debug
 ctest --preset macos-appleclang-debug --output-on-failure
 ```
 
-On macOS, `./verify.sh full` runs both native Apple Clang presets after the
-format check and any available Doxygen verification. Docker is optional and
-adds Linux checks. Local cppcheck can use the macOS Debug build tree.
-For formatting parity with CI, set `CLANG_FORMAT` to a clang-format 23.1.7
-executable. See [LLVM and platform setup](llvm-setup.md).
+From the repository root in a macOS Remote SSH terminal, use
+`./verify.sh quick` to check formatting. Use `./verify.sh full` to check
+formatting, run the native Apple Clang Debug and Release builds and tests, and
+run Doxygen and cppcheck when installed. Docker is optional and adds Linux
+checks. Local cppcheck can use the macOS Debug build tree.
+
+For local tooling with MacPorts LLVM 23, check the versioned commands:
+
+```zsh
+/opt/local/bin/clang-format-mp-23 --version
+/opt/local/bin/clang-tidy-mp-23 --version
+CLANG_FORMAT=/opt/local/bin/clang-format-mp-23 ./verify.sh quick
+```
+
+Use the same `CLANG_FORMAT` assignment with `./verify.sh full` if the MacPorts
+formatter is available only under its versioned name. In the Remote SSH
+window, the Clang-Format extension can also use this absolute path through
+its `clang-format.executable` setting. CI pins clang-format 23.1.7. If your
+MacPorts installation reports a different patch version, use CI's result for
+any disputed formatting. See [LLVM and platform setup](llvm-setup.md).
+
+To run analysis against the Apple Clang Debug compilation database and check
+the Doxygen output locally:
+
+```zsh
+cmake --preset macos-appleclang-debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+/opt/local/bin/clang-tidy-mp-23 -p out/build/macos-appleclang-debug \
+  statistics-cli/statistics-cli.cpp
+./doxygen-docs.sh --verify-all
+```
+
+Doxygen generates `out/docs/doxygen/html/index.html` on the Mac. To browse it
+on the Remote SSH client, copy the entire `html` directory to the client and
+open `index.html` in its browser.
 
 Use the corresponding names from the table for Release, GCC, or Windows Clang.
 Configuration must complete successfully before building, and the test executable
