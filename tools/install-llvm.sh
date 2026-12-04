@@ -3,17 +3,17 @@ set -euo pipefail
 
 # Install the stable release, rather than apt.llvm.org's moving branch snapshots.
 # Requires root, curl, xz-utils, ca-certificates and the normal C++ runtime.
-version=23.1.5
+version=23.1.7
 prefix="/opt/llvm-${version}"
 case "$(uname -m)" in
   x86_64)
     platform=X64
-    sha256=f72edb0b36580ece7f52e23858f00c18fad4e87395ea7ad05d7e55c39f8fc78a
+    sha256=18d3b71c62d87d2593e10fb8043b2c7484f3467fd2628c0055ff4629bfe48d78
     triple=x86_64-unknown-linux-gnu
     ;;
   aarch64)
     platform=ARM64
-    sha256=44f1e4b7a125b2763d56386a199928dd57ec32e151cc6042dce2f7b0da7bb651
+    sha256=66cef051e42dd9b131130495079886549a51c6c03766636a7ec3d505c04ff153
     triple=aarch64-unknown-linux-gnu
     ;;
   *) echo "Unsupported LLVM release architecture: $(uname -m)" >&2; exit 1 ;;

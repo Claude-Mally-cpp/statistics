@@ -155,7 +155,7 @@ ctest --preset macos-appleclang-debug --output-on-failure
 On macOS, `./verify.sh full` runs both native Apple Clang presets after the
 format check and any available Doxygen verification. Docker is optional and
 adds Linux checks. Local cppcheck can use the macOS Debug build tree.
-For formatting parity with CI, set `CLANG_FORMAT` to a clang-format 23.1.5
+For formatting parity with CI, set `CLANG_FORMAT` to a clang-format 23.1.7
 executable. See [LLVM and platform setup](llvm-setup.md).
 
 Use the corresponding names from the table for Release, GCC, or Windows Clang.
@@ -182,6 +182,42 @@ For native Windows, use the same `-N` or `-R` arguments with `msvc-x64-debug`.
 The `linux-clang-debug-cli` and `linux-clang-release-cli` build presets target
 only the CLI. Use the regular build preset or the `statistics_test` target when
 preparing to run the unit tests.
+
+## Required CI before merging to main
+
+The repository's **Protected Main** branch ruleset requires a pull request and
+these GitHub Actions checks:
+
+| Workflow | Required check names |
+| --- | --- |
+| Clang | `clang (debug)`, `clang (release)` |
+| GCC | `gcc (debug)`, `gcc (release)` |
+| MSVC | `msvc (Debug)`, `msvc (Release)` |
+| macOS | `macOS Apple Clang (debug)`, `macOS Apple Clang (release)` |
+| Formatting | `format-check` |
+| Documentation validation | `docs-check` |
+
+The PR branch must be up to date with main. Approvals are set to zero for solo
+maintenance, and the bypass list is empty. Direct pushes, force pushes, and
+deleting main are blocked. Documentation publication and deployment run after
+merging and are not required PR checks.
+
+Maintain these settings under **Settings → Rules → Rulesets → Protected Main**.
+They live on GitHub; changing this documentation or a workflow alone does not
+change enforcement. When renaming CI jobs, coordinate the exact check names and
+GitHub Actions source in the ruleset. A check stuck at **Expected** can indicate
+a stale name, a different source, or a workflow that never ran for the PR.
+
+Use `gh pr checks <number> --required` to inspect a real PR's required results.
+Merging should wait while they are pending or failed and become available after
+they pass and the branch is current. Update the branch and rerun CI when main
+advances. Do not bypass the rule to work around a configuration mismatch.
+
+For a read-only view of the rules actually applied to main, run:
+
+```bash
+gh api repos/Claude-Mally-cpp/statistics/rules/branches/main
+```
 
 ## Related workflows
 
