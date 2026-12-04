@@ -5,8 +5,9 @@ set -euo pipefail
 
 # Toggle to enforce (1 = block on diagnostics; 0 = just warn)
 ENFORCE=${ENFORCE:-0}
-DEFAULT_DB="out/build/linux-clang-debug"
-FALLBACK_DB="build/linux-clang-debug"
+PRESET=${PRESET:-$(tidy_default_preset debug)}
+DEFAULT_DB="out/build/$PRESET"
+FALLBACK_DB="build/$PRESET"
 DB=${DB:-}
 ROOT=${ROOT:-"$(pwd)"}
 CLANG_TIDY_BIN=${CLANG_TIDY_BIN:-clang-tidy}
@@ -32,21 +33,25 @@ if [ "${ENFORCE}" = "1" ]; then
   TIDY_ARGS+=("--warnings-as-errors=*")
 fi
 
-if ! resolve_compile_db "bash ./tidy-prepare.sh" "${DB_CANDIDATES[@]}"; then
+if ! resolve_compile_db "PRESET=$PRESET bash ./tidy-prepare.sh" "${DB_CANDIDATES[@]}"; then
   exit 0
 fi
 DB="$RESOLVED_CLANG_TIDY_DB"
 
 # Collect staged C/C++ files
-mapfile -d '' FILES < <(git diff --cached --name-only -z --diff-filter=ACMR | \
-  grep -zE '\.(c|cc|cxx|cpp|h|hh|hpp|hxx)$' || true)
+FILES=()
+while IFS= read -r -d '' file; do
+  case "$file" in
+    *.c|*.cc|*.cxx|*.cpp|*.h|*.hh|*.hpp|*.hxx) FILES+=("$file") ;;
+  esac
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
 
 (( ${#FILES[@]} )) || exit 0
 
 echo "Running clang-tidy on staged files..."
 STATUS=0
 for f in "${FILES[@]}"; do
-  "$CLANG_TIDY_BIN" "$f" -p "$DB" -quiet "${TIDY_ARGS[@]}" "${HEADER_FILTER_ARGS[@]}" || STATUS=1
+  "$CLANG_TIDY_BIN" "$f" -p "$DB" -quiet ${TIDY_ARGS[@]+"${TIDY_ARGS[@]}"} "${HEADER_FILTER_ARGS[@]}" || STATUS=1
 done
 
 if [ "${ENFORCE}" = "1" ] && [ "${STATUS:-0}" -ne 0 ]; then

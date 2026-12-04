@@ -28,7 +28,7 @@ if [ $# -gt 0 ]; then
   exit 2
 fi
 
-PRESET=${PRESET:-linux-clang-release}
+PRESET=${PRESET:-$(tidy_default_preset release)}
 DEFAULT_DB="out/build/${PRESET}"
 FALLBACK_DB="build/${PRESET}"
 DB=${DB:-}
@@ -47,18 +47,15 @@ DB="$RESOLVED_CLANG_TIDY_DB"
 PROJECT_DIRS=${PROJECT_DIRS:-"include test"}
 read -r -a DIRS <<< "$PROJECT_DIRS"
 
-mapfile -d '' ALL_FILES < <(git ls-files -z \
-  '*.c' '*.cc' '*.cxx' '*.cpp' '*.h' '*.hh' '*.hxx' '*.hpp' || true)
-
 FILES=()
-for f in "${ALL_FILES[@]}"; do
-  for d in "${DIRS[@]}"; do
+while IFS= read -r -d '' f; do
+  for d in ${DIRS[@]+"${DIRS[@]}"}; do
     if [[ "$f" == "$d/"* ]]; then
       FILES+=("$f")
       break
     fi
   done
-done
+done < <(git ls-files -z '*.c' '*.cc' '*.cxx' '*.cpp' '*.h' '*.hh' '*.hxx' '*.hpp')
 
 (( ${#FILES[@]} )) || exit 0
 
@@ -124,11 +121,11 @@ fi
 if [ "$USE_RUN_CLANG_TIDY" = "1" ] && command -v run-clang-tidy >/dev/null 2>&1; then
   # run-clang-tidy accepts file paths as positional arguments.
   printf '%s\0' "${WIN_FILES[@]}" | \
-    xargs -0 run-clang-tidy -p "$DB" "${CHECKS_ARGS[@]}" "${HEADER_FILTER_ARGS[@]}" \
-      "${EXTRA_ARGS[@]}"
+    xargs -0 run-clang-tidy -p "$DB" ${CHECKS_ARGS[@]+"${CHECKS_ARGS[@]}"} "${HEADER_FILTER_ARGS[@]}" \
+      ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}
 else
   for f in "${WIN_FILES[@]}"; do
-    "$CLANG_TIDY_BIN" --quiet "$f" -p "$DB" "${CHECKS_ARGS[@]}" "${HEADER_FILTER_ARGS[@]}" \
-      "${EXTRA_ARGS[@]}"
+    "$CLANG_TIDY_BIN" --quiet "$f" -p "$DB" ${CHECKS_ARGS[@]+"${CHECKS_ARGS[@]}"} "${HEADER_FILTER_ARGS[@]}" \
+      ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}
   done
 fi

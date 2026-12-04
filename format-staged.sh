@@ -5,10 +5,12 @@ set -euo pipefail
 
 CLANG_FORMAT_BIN="$(format_bin)"
 
-mapfile -d '' FILES < <(
-  git diff --cached --name-only -z --diff-filter=ACMR |
-    grep -zE '\.(c|cc|cxx|cpp|h|hh|hpp|hxx)$' || true
-)
+FILES=()
+while IFS= read -r -d '' file; do
+  case "$file" in
+    *.c|*.cc|*.cxx|*.cpp|*.h|*.hh|*.hpp|*.hxx) FILES+=("$file") ;;
+  esac
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
 
 if (( ${#FILES[@]} == 0 )); then
   echo "No staged C/C++ files to format-check."
