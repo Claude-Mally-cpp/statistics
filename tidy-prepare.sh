@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PRESET=${PRESET:-linux-clang-debug}
+. "$(dirname "$0")/tidy-common.sh"
+
+PRESET=${PRESET:-$(tidy_default_preset debug)}
 ROOT=${ROOT:-"$(pwd)"}
 DEFAULT_BUILD_DIR="out/build/${PRESET}"
 FALLBACK_BUILD_DIR=${FALLBACK_BUILD_DIR:-"build/${PRESET}"}
@@ -49,5 +51,5 @@ select_build_dir() {
 }
 
 select_build_dir
-cmake --preset "$PRESET" -B "$BUILD_DIR"
+cmake --preset "$PRESET" -B "$BUILD_DIR" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 echo "compile_commands.json at ${BUILD_DIR}/"

@@ -1,5 +1,13 @@
 #!/usr/bin/env bash
 
+tidy_default_preset() {
+  local build_type="$1"
+  case "$(uname -s)" in
+    Darwin) printf 'macos-appleclang-%s\n' "$build_type" ;;
+    *) printf 'linux-clang-%s\n' "$build_type" ;;
+  esac
+}
+
 check_compile_db() {
   local db="$1"
   local compile_db="$db/compile_commands.json"
